@@ -1,0 +1,10 @@
+<h1>Lista de Usuarios</h1>
+
+<a routerLink="login">Iniciar sesion</a>
+<ul>
+    @for (user of users(); track $index) {
+        <li>
+            <a routerLink="{{user.id}}" (click)="saveUser(user)">{{user.name}} ({{user.email}})</a>
+        </li>
+    }
+</ul>

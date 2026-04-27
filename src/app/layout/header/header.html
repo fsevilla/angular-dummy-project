@@ -1,1 +1,9 @@
-<p>header works!</p>
+<header>
+    <span>My App</span>
+
+    @if (isLoggedIn) {
+        <a href="/logout">Cerrar sesion</a>
+    } @else {
+        <a routerLink="login">Iniciar sesion</a>
+    }
+</header>

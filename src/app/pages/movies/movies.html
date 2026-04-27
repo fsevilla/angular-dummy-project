@@ -1,0 +1,17 @@
+<h2>Lista de Peliculas</h2>
+
+<input #movieTitle type="text" placeholder="New movie title">
+<button (click)="createMovie(movieTitle, $event)">Add Movie</button>
+
+<br>
+<button (click)="getMovies()">Traer peliculas</button>
+
+@if (movies.length === 0) {
+<p>No hay peliculas</p>
+}
+
+
+    @for (movie of movies(); track $index) {
+        <app-movie-item [movie]="movie" (onSelectMovie)="doOnSelectMovie($event)"></app-movie-item>
+    }
+

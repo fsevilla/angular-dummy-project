@@ -1,0 +1,25 @@
+<form [formGroup]="form" (submit)="createUser()">
+    <div>
+        <label for="nombre">Name: </label>
+        <input formControlName="name" type="text" name="nombre" placeholder="John Doe">
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input formControlName="email" type="email" placeholder="john@doe.com" name="email" />
+        @if (form.controls['email'].errors && form.controls['email'].errors['required']) {
+            <span>Este campo es requerido</span>
+        }
+
+        @if (form.controls['email'].errors && form.controls['email'].errors['email']) {
+            <span>El correo no es valido</span>
+        }
+    </div>
+    <div>
+        <label for="password">Password: </label>
+        <input formControlName="password" type="password" name="password">
+    </div>
+    <div>
+        <button [disabled]="form.invalid">Create</button>
+    </div>
+</form>
+
